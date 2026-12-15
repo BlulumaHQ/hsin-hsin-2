@@ -1,15 +1,13 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { companies } from "@/data/companies";
 import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";
 import StructuredData from "@/components/StructuredData";
+import HomeHero from "@/components/HomeHero";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
-import heroSlide1 from "@/assets/hero-slide-1.jpg";
-import heroSlide2 from "@/assets/hero-slide-2.jpg";
-import heroSlide3 from "@/assets/hero-slide-3.jpg";
 import founderImg from "@/assets/founders-portrait.jpg";
 import craftsmanshipImg from "@/assets/hero-craftsmanship.jpg";
 import insightCulture from "@/assets/insight-culture.jpg";
@@ -38,46 +36,9 @@ const revealClass = (visible: boolean, delay = 0) =>
       : "opacity-0 translate-y-5 blur-[4px]"
   }` + (delay ? ` delay-[${delay}ms]` : "");
 
-/* ── hero slides data ── */
-const slides = [
-  {
-    img: heroSlide1,
-    alt: "Branding and event design installation at a trade show",
-    kenburns: "animate-kenburns-1",
-    headline: "Design,\nCulture,\n& Brand\nin Motion",
-    headlineZh: "設計、\n文化與\n品牌動態",
-    sub: "Connecting creativity with business through thoughtful design.",
-    subZh: "透過精心設計，將創意與商業連結。",
-  },
-  {
-    img: heroSlide2,
-    alt: "Traditional custom picture framing workshop craftsmanship",
-    kenburns: "animate-kenburns-2",
-    headline: "Craftsmanship\nRooted in\nHeritage",
-    headlineZh: "植根於\n傳承的\n工藝精神",
-    sub: "Decades of material knowledge shaping lasting value.",
-    subZh: "數十年的材料知識塑造長久價值。",
-  },
-  {
-    img: heroSlide3,
-    alt: "Asian artist teaching abstract fluid painting technique",
-    kenburns: "animate-kenburns-3",
-    headline: "Creative\nLegacy\nThrough\nArt",
-    headlineZh: "透過藝術\n延續創意\n傳承",
-    sub: "Carrying creative knowledge into the next generation.",
-    subZh: "將創意知識傳遞給下一代。",
-  },
-];
-
 const Index = () => {
   const { t } = useLanguage();
   const navigate = useNavigate();
-  const [current, setCurrent] = useState(0);
-
-  const next = useCallback(() => setCurrent((c) => (c + 1) % slides.length), []);
-  useEffect(() => { const id = setInterval(next, 7000); return () => clearInterval(id); }, [next]);
-
-  const slide = slides[current];
 
   // reveal refs
   const r1 = useReveal<HTMLElement>();
@@ -96,59 +57,8 @@ const Index = () => {
       />
       <StructuredData />
 
-      {/* ═══════════ 1. HERO — full-screen immersive ═══════════ */}
-      <section className="relative h-screen overflow-hidden">
-        {slides.map((s, i) => (
-          <div
-            key={i}
-            className={`absolute inset-0 transition-opacity duration-[1400ms] ${
-              i === current ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <img
-              src={s.img}
-              alt={s.alt}
-              className={`absolute inset-0 w-full h-full object-cover ${s.kenburns}`}
-            />
-          </div>
-        ))}
-        <div className="absolute inset-0 bg-foreground/50" />
-
-        {/* hero text — bottom-left, enormous display type */}
-        <div className="absolute inset-0 flex flex-col justify-end">
-          <div className="px-6 sm:px-12 lg:px-20 pb-16 md:pb-24 max-w-[900px]">
-            <h1
-              className="font-display text-[clamp(2.5rem,8vw,7rem)] text-primary-foreground font-semibold leading-[0.9] tracking-[-0.03em] whitespace-pre-line transition-all duration-700"
-              style={{ textWrap: "balance", overflowWrap: "break-word" }}
-            >
-              {t(slide.headline, slide.headlineZh)}
-            </h1>
-            <p className="mt-6 text-primary-foreground/70 text-sm md:text-base max-w-md leading-relaxed font-light tracking-wide">
-              {t(slide.sub, slide.subZh)}
-            </p>
-          </div>
-        </div>
-
-        {/* slide indicators — vertical, right edge */}
-        <div className="absolute right-6 sm:right-12 top-1/2 -translate-y-1/2 z-10 flex flex-col gap-3">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`w-[3px] rounded-full transition-all duration-500 ${
-                i === current ? "h-10 bg-primary-foreground" : "h-4 bg-primary-foreground/30"
-              }`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
-        </div>
-
-        {/* scroll hint */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-primary-foreground/40">
-          <span className="text-[10px] uppercase tracking-[0.3em] font-sans">Scroll</span>
-          <div className="w-px h-8 bg-primary-foreground/30 animate-pulse" />
-        </div>
-      </section>
+      {/* ═══════════ 1. HERO — Hero工廠 H01 Flow Field ═══════════ */}
+      <HomeHero />
 
       {/* ═══════════ 2. ABOUT — editorial asymmetric ═══════════ */}
       <section ref={r1.ref} className="relative py-32 md:py-48">
