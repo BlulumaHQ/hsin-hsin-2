@@ -10,9 +10,9 @@ import heroSlide2 from "@/assets/hero-slide-2.jpg";
 import heroSlide3 from "@/assets/hero-slide-3.jpg";
 
 // The home header is fixed and transparent (h-20 / md:h-24) and sits over the hero,
-// so the hero height includes it and the copy is padded below it.
+// so the hero height = Hero工廠 target + header (80 / md:96) and the copy is padded below it.
 const HERO_H =
-  "h-[max(520px,min(640px,calc(100svh-104px)))] md:h-[min(76svh,720px)] lg:h-[max(560px,min(calc(80svh+40px),790px,calc(100svh-96px)))]";
+  "h-[max(520px,min(640px,calc(100svh-120px)))] md:h-[min(calc(70svh+96px),736px)] lg:h-[max(556px,min(calc(80svh+96px),846px,calc(100svh-64px)))]";
 
 const WARM = "hsl(24 30% 72%)"; // brand warm-light, lifted for contrast on dark
 
