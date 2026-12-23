@@ -222,8 +222,8 @@ function Leadership() {
     <section id="family" className="relative scroll-mt-20 overflow-hidden bg-cotton py-20 md:py-28">
       <div className="wrap grid items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
         <div className="relative">
-          <img src="/images/lin-family-founders-gallery.webp" alt={t({ en: "The Lin family founders in a gallery", zh: "林氏家族創辦人在畫廊中" })} width={1084} height={673} loading="lazy" className="w-[82%] rounded-[4px] object-cover" />
-          <Tilt max={7} className="absolute -bottom-10 right-0 w-[52%] max-w-[260px]">
+          <img src="/images/lin-family-founders-gallery.webp" alt={t({ en: "The Lin family founders in a gallery", zh: "林氏家族創辦人在畫廊中" })} width={1084} height={673} loading="lazy" className="w-full rounded-[4px] object-cover" />
+          <Tilt max={7} className="relative z-10 -mt-14 ml-auto mr-4 w-[46%] max-w-[230px] md:-mt-16">
             <figure className="rounded-[4px] bg-white p-2 shadow-[0_30px_60px_-30px_rgba(15,21,38,.5)]">
               <img src="/images/emily-lin-portrait.webp" alt="Emily Lin 林欣怡" width={726} height={988} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
               <figcaption className="px-1 pt-2 text-[15px] text-slate">Emily Lin · <span className="zh">{EMILY.zh}</span></figcaption>
