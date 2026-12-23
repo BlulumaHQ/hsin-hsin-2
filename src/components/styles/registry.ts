@@ -1,0 +1,248 @@
+// Style 圖層 (ST01–ST20): the graphic look laid over a layout. Layout = where things sit; Style = how they are drawn.
+// BlulumaHQ/hq → src/lib/graphic-styles.ts is generated from this list (scripts/styles-to-hq.ts). Edit here only.
+import type { Pal } from "./art";
+
+export type GraphicStyle = {
+  id: number; key: string; en: string; zh: string; from: "sony" | "common";
+  look: string; // 一眼看到的特徵
+  fits: string[]; avoid: string[]; // industries
+  web: { hero: string; section: string; detail: string }; // how to use it on a site
+  pair: string; // part codes it works with
+  dose: string; // how much
+  pal: Pal; // bg, ink, a, b, c
+  accent: string; // accent words + CTA background
+  display: string; dw: string; body: string; bw: string; upper?: boolean; weight: number; track?: string;
+  demo: { brand: string; trade: string; title: string; sub: string; cta: string; poster: string[]; foot: string };
+  prompt: string; // image prompt for posters / social
+};
+
+export const STYLES: GraphicStyle[] = [
+  {
+    id: 1, key: "cross-stitch", en: "Cross-stitch", zh: "十字繡", from: "sony",
+    look: "圖案和標題都用 X 針腳組成，底是布紋",
+    fits: ["烘焙", "手作", "布藝／裁縫", "民宿", "文化活動"], avoid: ["科技", "醫療"],
+    web: { hero: "第一張 slide 用繡出來的招牌圖案", section: "一條繡花邊當 section 分隔", detail: "icon 和編號改成小繡片" },
+    pair: "SB01 · TR02 · CS03 · FT02", dose: "每頁 2–3 處，內文字體維持乾淨",
+    pal: { bg: "#F3EAD8", ink: "#2B2420", a: "#B5302A", b: "#2F5D50", c: "#D9922E" }, accent: "#B5302A",
+    display: "Young Serif", dw: "wght@400", body: "Instrument Sans", bw: "wght@400;600", weight: 400,
+    demo: { brand: "Marlow Bakehouse", trade: "Bakery", title: "Made by hand, *one loaf at a time.*", sub: "Sourdough, rye and morning buns from a four-person kitchen.", cta: "Order for Saturday", poster: ["MADE BY", "HAND"], foot: "Marlow Bakehouse · Open Wed–Sun from 7" },
+    prompt: "Poster in authentic counted cross-stitch: every shape and letter built from small X stitches on a visible linen grid, folk sampler motif, 3 thread colours on cream cloth, slight thread shadow, flat scan, generous empty space.",
+  },
+  {
+    id: 2, key: "polka-dots", en: "Polka Dots", zh: "圓點", from: "sony",
+    look: "主體完全由彩色圓點拼成，深色底",
+    fits: ["冰品／甜點", "派對活動", "兒童", "美甲", "舞蹈教室"], avoid: ["法律", "金融"],
+    web: { hero: "圓點聚成產品形狀，滑鼠經過時散開", section: "圓點從一個 section 飄到下一個", detail: "按鈕 hover 變成一顆圓點擴散" },
+    pair: "MM 系列 · TR04 · CS01 · SP01", dose: "主體一個就好，其餘留大片空底",
+    pal: { bg: "#17130F", ink: "#FFF6E6", a: "#FF7FB0", b: "#79D2F2", c: "#FFB83D" }, accent: "#FFB83D",
+    display: "Abril Fatface", dw: "wght@400", body: "Poppins", bw: "wght@400;600", weight: 400,
+    demo: { brand: "Dotti Gelato", trade: "Gelato", title: "Three scoops, *no small talk.*", sub: "Twenty-four flavours churned every morning on Commercial Drive.", cta: "See today's flavours", poster: ["Three", "Scoops"], foot: "Dotti Gelato · Until 11 pm, every night" },
+    prompt: "Poster where the subject is formed only by hundreds of flat round dots in 4 candy colours on a near-black background, loose dots drifting off the edges, bold fat-face serif title, no gradients.",
+  },
+  {
+    id: 3, key: "naive", en: "Naive Design", zh: "童趣手繪", from: "sony",
+    look: "蠟筆塗色、歪歪的線，配乾淨的小字",
+    fits: ["寵物", "幼兒園／才藝班", "兒童牙醫", "親子餐廳", "玩具"], avoid: ["精品", "B2B 工業"],
+    web: { hero: "一個大大的手繪主角，會眨眼或搖尾巴", section: "手繪草地、地毯當 section 的邊", detail: "服務 icon 全部手繪，箭頭也手畫" },
+    pair: "SB04 · TR03 · CS02 · NF 系列", dose: "插畫可以佔一半畫面，文字排版要很整齊",
+    pal: { bg: "#FBF4E4", ink: "#23201D", a: "#F08A3C", b: "#3F7FD1", c: "#F3C23B" }, accent: "#D9501E",
+    display: "Bricolage Grotesque", dw: "opsz,wght@12..96,700", body: "Nunito Sans", bw: "wght@400;700", weight: 700,
+    demo: { brand: "Loaf & Paw", trade: "Cat hotel", title: "Naps included. *Always.*", sub: "A quiet cat hotel with window beds and a photo sent every evening.", cta: "Book a stay", poster: ["Naps", "included."], foot: "Loaf & Paw · Cat boarding, Burnaby" },
+    prompt: "Naive childlike crayon and marker illustration, wobbly black outline, waxy uneven colour fill that misses the line, off-white paper, one big friendly subject, 4 primary colours, small tidy grotesque caption.",
+  },
+  {
+    id: 4, key: "american-dynamism", en: "American Dynamism", zh: "美式工業", from: "sony",
+    look: "橘黑配色、方格紙底、規格數據當裝飾",
+    fits: ["電工", "營造", "機械加工", "物流", "能源"], avoid: ["spa", "母嬰"],
+    web: { hero: "線稿機具＋尺寸標註，數字會跳動", section: "規格表當內容區，一行一條線", detail: "方塊標籤、編號、等寬小字" },
+    pair: "SB05 · CS05 · SP03 · CT 系列", dose: "橘色約 10–15%，其餘米白和黑",
+    pal: { bg: "#E9E0CB", ink: "#16150F", a: "#F06A2A", b: "#5B5546", c: "#B8AE95" }, accent: "#D8490E",
+    display: "Archivo", dw: "wdth,wght@125,800", body: "Space Mono", bw: "wght@400;700", upper: true, weight: 800, track: "-.01em",
+    demo: { brand: "Halden Electric", trade: "Electrical contractor", title: "Power on, *on schedule.*", sub: "Commercial and industrial electrical for the Lower Mainland. 24-hour response.", cta: "Request a crew", poster: ["Power", "on."], foot: "HALDEN ELECTRIC / LINE 24 / STATUS: LIVE" },
+    prompt: "Modern industrial poster, American Dynamism look: graph-paper grid, huge extended bold grotesque, safety orange + black + cream, technical line drawing of infrastructure with dimension lines, monospaced spec table, no gradients.",
+  },
+  {
+    id: 5, key: "magazine-cover", en: "Magazine Cover", zh: "雜誌封面", from: "sony",
+    look: "黑白照片＋一大塊單色＋巨大刊名",
+    fits: ["髮廊", "時尚", "地產經紀", "攝影", "個人品牌"], avoid: ["政府單位", "急修服務"],
+    web: { hero: "整頁當封面，刊名就是品牌名", section: "封面標題列改成服務目錄", detail: "期號、日期、條碼放在角落" },
+    pair: "L05 · CS04 · SP02 · FT04", dose: "只用一個重色，照片一律黑白",
+    pal: { bg: "#FFFFFF", ink: "#0E0E0E", a: "#FF5A36", b: "#4A4A4A", c: "#E9E9E6" }, accent: "#FF5A36",
+    display: "Anton", dw: "wght@400", body: "Libre Franklin", bw: "wght@400;700", upper: true, weight: 400,
+    demo: { brand: "ADDRESS", trade: "Real estate", title: "The tower *issue.*", sub: "Forty homes above the tree line, and the agent who knows every floor.", cta: "See the listings", poster: ["ADDRESS"], foot: "ISSUE 12 · WINTER 2026 · VANCOUVER" },
+    prompt: "Magazine cover layout: high-contrast black and white studio photo, one flat block of saturated colour multiplied over part of the photo, giant condensed masthead overlapping the subject, small issue details, barcode.",
+  },
+  {
+    id: 6, key: "airbrush", en: "Airbrush", zh: "噴槍顆粒", from: "sony",
+    look: "柔和光暈加明顯顆粒，像噴漆",
+    fits: ["spa／按摩", "睡眠／心理", "音樂", "陶藝", "診所"], avoid: ["平價零售", "法律"],
+    web: { hero: "一顆會呼吸的光，滑鼠帶著光走", section: "整頁背景從夜到日慢慢變色", detail: "卡片不用框線，用光暈分開" },
+    pair: "B04 · SB08 · SC01 · LD 系列", dose: "兩個主色互相漸層，文字區保持平整",
+    pal: { bg: "#131B3A", ink: "#F6EFE6", a: "#F58A5B", b: "#3A3F8F", c: "#FFD9A8" }, accent: "#FFC08A",
+    display: "Familjen Grotesk", dw: "wght@600", body: "Albert Sans", bw: "wght@400;600", weight: 600, track: "-.02em",
+    demo: { brand: "Stillwater", trade: "Sleep clinic", title: "Sleep is *a skill.*", sub: "Home sleep tests and one-on-one coaching, without the hospital visit.", cta: "Start with a call", poster: ["Sleep is", "a skill."], foot: "Stillwater Sleep Clinic · By appointment" },
+    prompt: "Airbrushed poster, smooth glowing gradients with heavy visible spray grain, simple geometric still scene (orb, dunes, horizon), 3 colours, soft edges against crisp small sans text, 1980s airbrush feel.",
+  },
+  {
+    id: 7, key: "supergraphics", en: "Supergraphics", zh: "70 年代色帶", from: "sony",
+    look: "粗色帶穿過整個畫面，帶著視線走",
+    fits: ["洗車", "汽車", "健身", "咖啡", "運動"], avoid: ["醫療", "會計"],
+    web: { hero: "色帶從左邊畫進來，繞一圈再離開", section: "同一條色帶連續穿過所有 section", detail: "色帶當進度條、當 hover 底線" },
+    pair: "SB04 · TR04 · SC03 · LG03", dose: "一條色帶貫穿全站，別再加其他花樣",
+    pal: { bg: "#F3E9D4", ink: "#4A1F2B", a: "#E2622B", b: "#B5372C", c: "#F0AE3C" }, accent: "#B5372C",
+    display: "Syne", dw: "wght@800", body: "Public Sans", bw: "wght@400;600", weight: 800,
+    demo: { brand: "Sunline Car Wash", trade: "Car wash", title: "In dirty, *out in eight.*", sub: "Soft-touch tunnel wash, free vacuums and unlimited plans.", cta: "Pick a plan", poster: ["Out in", "eight."], foot: "Sunline Car Wash · Open 7 to 9" },
+    prompt: "1970s supergraphics poster: four thick parallel stripes in warm yellow, orange, red and burgundy sweeping across the page and looping once, cream paper, wide bold sans title, slight print grain, flat colour only.",
+  },
+  {
+    id: 8, key: "halftone", en: "Halftone Pop", zh: "網點普普", from: "common",
+    look: "漫畫網點、粗黑框、放射線",
+    fits: ["披薩／漢堡", "拳擊", "漫畫玩具", "活動促銷"], avoid: ["精品", "殯葬", "醫療"],
+    web: { hero: "主角大特寫，網點跟著滑鼠放大縮小", section: "網點漸層當 section 過場", detail: "價格標籤做成爆炸框" },
+    pair: "B02 · TR05 · CT 系列 · MM 系列", dose: "網點只放在陰影和過場",
+    pal: { bg: "#FFF3D6", ink: "#17130F", a: "#E23B2E", b: "#FFC93A", c: "#F49A1A" }, accent: "#D12D20",
+    display: "Rubik Mono One", dw: "wght@400", body: "Rubik", bw: "wght@400;600", upper: true, weight: 400, track: "-.03em",
+    demo: { brand: "Big Slice", trade: "Pizza by the slice", title: "Fold it. *Eat it.*", sub: "Eighteen-inch pies, sold by the slice until 2 am.", cta: "Order now", poster: ["Fold it.", "Eat it."], foot: "BIG SLICE · GRANVILLE & NELSON" },
+    prompt: "Pop-art poster with large visible halftone dots, thick black outline, sunburst rays, one oversized food subject, 3 flat inks slightly misregistered, comic print on cream paper.",
+  },
+  {
+    id: 9, key: "pixel", en: "Pixel / 8-bit", zh: "像素遊戲", from: "common",
+    look: "像素角色和場景，標題也是像素字",
+    fits: ["玩具店", "電玩", "程式課", "Web3／app"], avoid: ["地產", "牙醫"],
+    web: { hero: "像素主角會走路，往下捲就往前走", section: "每個 section 是一個關卡", detail: "游標、愛心、金幣當互動回饋" },
+    pair: "B09 · R07 · CU 系列 · PX 系列", dose: "像素圖和標題用，內文用一般字體",
+    pal: { bg: "#232253", ink: "#14132F", a: "#FF5D73", b: "#39B6A6", c: "#FFD15C" }, accent: "#FFD15C",
+    display: "Press Start 2P", dw: "wght@400", body: "Rubik", bw: "wght@400;600", upper: true, weight: 400, track: "-.04em",
+    demo: { brand: "Level Up Toys", trade: "Toy shop", title: "New toys *unlocked.*", sub: "Robots, blind boxes and retro games, restocked every Thursday.", cta: "Shop the drop", poster: ["NEW TOYS", "UNLOCKED"], foot: "LEVEL UP TOYS · RESTOCK THU 4 PM" },
+    prompt: "8-bit pixel art scene on a strict square grid, one friendly robot hero, limited 6-colour palette, blocky ground tiles and hearts, pixel lettering, crisp edges, no anti-aliasing.",
+  },
+  {
+    id: 10, key: "blueprint", en: "Blueprint", zh: "藍圖製圖", from: "common",
+    look: "藍底白線、尺寸標註、紅筆批註",
+    fits: ["裝修", "建築師", "室內設計", "工程顧問"], avoid: ["餐飲", "兒童"],
+    web: { hero: "房子一筆一筆畫出來，再換成實景照", section: "圖號、比例尺當 section 標題", detail: "紅筆圈起賣點" },
+    pair: "B03 · SB05 · SC06 · LD 系列", dose: "近期 KGR B 用過格線，換比例和顏色再用",
+    pal: { bg: "#123C7C", ink: "#EAF2FF", a: "#FF8B6B", b: "#0D2E61", c: "#9CC2F5" }, accent: "#FFB39E",
+    display: "Chivo", dw: "wght@800", body: "Chivo Mono", bw: "wght@400;600", weight: 800, track: "-.02em",
+    demo: { brand: "Fir & Frame", trade: "Home renovation", title: "Drawn first. *Built once.*", sub: "Additions and full-home renovations with fixed drawings and a fixed price.", cta: "Book a site visit", poster: ["Drawn first.", "Built once."], foot: "SHEET A-01 · SCALE 1:50 · REV 3" },
+    prompt: "Architectural blueprint poster: white fine-line elevation drawing on deep cyan-blue paper, grid, dimension lines, title block, one hand-marked correction in coral pencil, monospaced annotations.",
+  },
+  {
+    id: 11, key: "linocut", en: "Linocut", zh: "木刻版畫", from: "common",
+    look: "刻刀痕、粗黑塊面、油墨不均",
+    fits: ["啤酒／酒莊", "農場", "咖啡烘豆", "戶外用品"], avoid: ["科技", "醫美"],
+    web: { hero: "滿版版畫風景，標題像蓋上去的", section: "刻痕紋理當深色 section 的底", detail: "產品線各配一張小版畫" },
+    pair: "TR03 · SB02 · CS08 · FT03", dose: "一個黑色加一個重點色",
+    pal: { bg: "#F1E7D3", ink: "#1D2A24", a: "#D2572B", b: "#4F7A5B", c: "#D9B15C" }, accent: "#B8431A",
+    display: "Rozha One", dw: "wght@400", body: "Hind", bw: "wght@400;600", weight: 400,
+    demo: { brand: "Cedar Pass Brewing", trade: "Brewery", title: "Beer from *up the valley.*", sub: "Mountain water, BC barley and a taproom with a wood stove.", cta: "Visit the taproom", poster: ["Up the", "valley"], foot: "Cedar Pass Brewing Co. · Est. 2014" },
+    prompt: "Hand-carved linocut print: bold black ink with visible gouge marks, mountains, conifers and a radiating sun, one spot colour, uneven ink on cream paper, thick border, no gradients.",
+  },
+  {
+    id: 12, key: "art-deco", en: "Art Deco", zh: "裝飾藝術", from: "common",
+    look: "對稱金線、放射光芒、階梯拱門",
+    fits: ["珠寶", "飯店／酒吧", "高端地產", "婚宴"], avoid: ["平價服務", "兒童"],
+    web: { hero: "金線從中間往外展開", section: "扇形紋當分隔，拱門當照片框", detail: "細金線框住按鈕和價格" },
+    pair: "L02 · R08 · SB02 · LG 系列", dose: "金色只用線，不用大面積",
+    pal: { bg: "#0F2A2A", ink: "#F5EBD2", a: "#D6A84E", b: "#1C4A47", c: "#F5EBD2" }, accent: "#D6A84E",
+    display: "Limelight", dw: "wght@400", body: "Josefin Sans", bw: "wght@400;600", weight: 400,
+    demo: { brand: "The Orpheum Bar", trade: "Cocktail bar", title: "The good hour *starts at nine.*", sub: "Low light, live piano and a short list of very cold martinis.", cta: "Reserve a booth", poster: ["The Good", "Hour"], foot: "THE ORPHEUM BAR · NIGHTLY FROM NINE" },
+    prompt: "Art Deco poster, strict symmetry, fine gold linework on deep green, stepped skyscraper inside an arch, sunburst rays, scalloped sea, 1920s display lettering, flat metallic ink look.",
+  },
+  {
+    id: 13, key: "ukiyo-e", en: "Ukiyo-e", zh: "浮世繪", from: "common",
+    look: "浪、紅日、雲帶，墨線加木紋",
+    fits: ["拉麵／壽司", "日式選物", "茶", "刺青"], avoid: ["一般牙醫", "建商"],
+    web: { hero: "浪慢慢起伏，紅日在標題後面", section: "青海波紋當 section 底", detail: "直排小字和紅色印章當標籤" },
+    pair: "L10 · TR02 · SB03 · SC01", dose: "日式品牌才用，別套在其他亞洲文化",
+    pal: { bg: "#F2E6CC", ink: "#17304A", a: "#D6422B", b: "#2F6C93", c: "#E8C27A" }, accent: "#C23A22",
+    display: "Shippori Mincho", dw: "wght@700", body: "Zen Kaku Gothic New", bw: "wght@400;700", weight: 700,
+    demo: { brand: "Namiya Ramen", trade: "Ramen", title: "Twelve hours *in the pot.*", sub: "Tonkotsu simmered overnight, noodles cut at ten each morning.", cta: "See the menu", poster: ["Twelve", "hours"], foot: "Namiya Ramen · Robson Street" },
+    prompt: "Japanese ukiyo-e woodblock print style: rolling waves with ink outlines, red sun behind stylised cloud bands, two cranes, Prussian blue and vermilion on aged paper, visible wood grain, original composition.",
+  },
+  {
+    id: 14, key: "paper-cut", en: "Paper Cut", zh: "紙雕層次", from: "common",
+    look: "一層層色紙疊出景深，有真實陰影",
+    fits: ["旅遊", "教育", "繪本", "環保", "節慶"], avoid: ["工業", "健身"],
+    web: { hero: "滑鼠移動時每層紙錯開，有立體感", section: "紙邊當 section 的交界", detail: "卡片像疊起來的紙" },
+    pair: "TR02 · MM 系列 · SC05 · CS01", dose: "4–6 層，同一個色系加一個亮色",
+    pal: { bg: "#F6E3C8", ink: "#123B4A", a: "#F0794A", b: "#2E8B8B", c: "#BFE3DC" }, accent: "#C9501F",
+    display: "Fraunces", dw: "opsz,wght@9..144,700", body: "Manrope", bw: "wght@400;600", weight: 700, track: "-.02em",
+    demo: { brand: "Little Compass", trade: "Family travel", title: "Small trips, *big stories.*", sub: "Guided family days out, planned around nap time.", cta: "Plan a day", poster: ["Small trips,", "big stories."], foot: "Little Compass · Family travel" },
+    prompt: "Layered paper-cut diorama: 6 sheets of coloured card with real soft shadows, organic hole looking into a tiny landscape, paper plane, subtle paper fibre, warm light, teal and coral.",
+  },
+  {
+    id: 15, key: "isometric", en: "Isometric", zh: "等角立體", from: "common",
+    look: "45 度俯視的小世界，一眼看懂流程",
+    fits: ["搬家／倉儲", "物流", "SaaS", "系統服務"], avoid: ["時尚", "餐酒館"],
+    web: { hero: "小場景會動：門打開、車開走", section: "每個步驟一塊地，往下捲一塊塊出現", detail: "功能 icon 用同一角度畫" },
+    pair: "CS05 · SC04 · SP03 · B09", dose: "3 個顏色，一個場景講一件事",
+    pal: { bg: "#EAF0F4", ink: "#1E2C4A", a: "#FF7A3D", b: "#3C6FE0", c: "#E7B877" }, accent: "#C94C12",
+    display: "Sora", dw: "wght@700", body: "Source Sans 3", bw: "wght@400;600", weight: 700, track: "-.03em",
+    demo: { brand: "Parcel & Co.", trade: "Moving and storage", title: "Packed, moved, *stored. Done.*", sub: "One crew, one van, one price. Storage by the week.", cta: "Get a price", poster: ["Packed.", "Moved. Done."], foot: "Parcel & Co. · Moving and storage" },
+    prompt: "Clean isometric illustration of a small warehouse, delivery van and parcels, 30-degree projection, three-tone flat shading, 3 brand colours on pale grey, no outlines, tidy and friendly.",
+  },
+  {
+    id: 16, key: "guilloche", en: "Guilloche", zh: "鈔票線刻", from: "common",
+    look: "鈔票防偽花紋，細線織成的玫瑰花",
+    fits: ["會計", "律師", "信託／保險", "房貸"], avoid: ["兒童", "速食"],
+    web: { hero: "花紋慢慢轉動，線條一圈圈生成", section: "細波紋當深淺 section 的底", detail: "證書邊框用在資歷和評價" },
+    pair: "B11 · SP05 · CS07 · FT 系列", dose: "線要細、對比要低，文字永遠在空白處",
+    pal: { bg: "#F1F1E6", ink: "#1D3B34", a: "#3F7D69", b: "#A9C4B4", c: "#B88A3B" }, accent: "#2E6655",
+    display: "Libre Caslon Display", dw: "wght@400", body: "Libre Franklin", bw: "wght@400;600", weight: 400, track: "-.01em",
+    demo: { brand: "Ashgrove CPA", trade: "Accounting", title: "Your numbers, *in good order.*", sub: "Corporate tax, bookkeeping and CRA matters for owner-run companies.", cta: "Book a consultation", poster: ["In good", "order."], foot: "Ashgrove Chartered Professional Accountants" },
+    prompt: "Banknote-style engraved design: guilloche rosettes and interwoven fine wave lines, small engraved temple emblem, two green inks on ivory security paper, elegant Caslon lettering, lots of clear space.",
+  },
+  {
+    id: 17, key: "transit-map", en: "Transit Map", zh: "地鐵路線圖", from: "common",
+    look: "粗路線、圓站點，把流程畫成地圖",
+    fits: ["物理治療", "移民／留學", "教育課程", "物流"], avoid: ["珠寶", "酒吧"],
+    web: { hero: "路線畫出來，站名就是服務", section: "療程或流程當成一條線往下走", detail: "導覽列用站點標示目前位置" },
+    pair: "SB04 · CS05 · SC02 · HD 系列", dose: "3–4 條線，每條線一個服務",
+    pal: { bg: "#F7F7F2", ink: "#17212B", a: "#E4572E", b: "#1F8A70", c: "#2F6FDE" }, accent: "#C43F18",
+    display: "Lexend", dw: "wght@700", body: "Lexend", bw: "wght@400;600", weight: 700, track: "-.03em",
+    demo: { brand: "Northline Physio", trade: "Physiotherapy", title: "Every recovery *has a route.*", sub: "See where you are, what comes next and when you get off.", cta: "Book your first stop", poster: ["Every recovery", "has a route."], foot: "Northline Physio · 3 locations" },
+    prompt: "Transit-map style poster: thick rounded route lines at 45 and 90 degrees, white station dots with black rings, interchange stops, clear sans labels, 4 line colours on off-white, strict wayfinding design.",
+  },
+  {
+    id: 18, key: "ticket", en: "Ticket / Ephemera", zh: "票券收據", from: "common",
+    look: "票根、收據、橡皮章疊在桌上",
+    fits: ["早午餐／diner", "電影／活動", "烘焙", "復古選物"], avoid: ["醫療", "金融"],
+    web: { hero: "票券一張張丟到桌上", section: "菜單做成收據，往下捲會印出來", detail: "訂位成功頁給一張票" },
+    pair: "L12 · FS 系列 · CS08 · CT 系列", dose: "3–5 張紙，資訊要是真的內容",
+    pal: { bg: "#2F5F5A", ink: "#2A211A", a: "#D9482B", b: "#2B4C9B", c: "#F2BE4E" }, accent: "#F2BE4E",
+    display: "Alfa Slab One", dw: "wght@400", body: "Space Mono", bw: "wght@400;700", weight: 400,
+    demo: { brand: "Rise Diner", trade: "Breakfast", title: "Breakfast, *no booking.*", sub: "Eggs, pie and bottomless coffee from half past five.", cta: "See the menu", poster: ["Breakfast,", "no booking."], foot: "Rise Diner · 5:30 am to 2 pm" },
+    prompt: "Flat-lay of vintage paper ephemera: perforated admission tickets, a diner receipt, a rubber stamp mark, slab-serif letterpress type, 3 ink colours, soft paper shadows on a solid teal table.",
+  },
+  {
+    id: 19, key: "mosaic-tile", en: "Painted Tile", zh: "手繪磁磚", from: "common",
+    look: "彩繪磁磚牆，花邊圍住主圖",
+    fits: ["地中海餐廳", "橄欖油／食材", "衛浴磁磚", "民宿"], avoid: ["科技", "汽車"],
+    web: { hero: "磁磚一片片翻過來拼成主圖", section: "磁磚花邊當 section 上下框", detail: "菜單分類各配一片磁磚" },
+    pair: "R07 · TR05 · SB01 · CS01", dose: "花邊加一張主圖，其他留白牆",
+    pal: { bg: "#EFE7D8", ink: "#173A63", a: "#D9682F", b: "#215C9C", c: "#F2B632" }, accent: "#B84C18",
+    display: "Gloock", dw: "wght@400", body: "Outfit", bw: "wght@300;600", weight: 400,
+    demo: { brand: "Casa Limão", trade: "Portuguese kitchen", title: "Lunch runs *until dinner.*", sub: "Grilled sardines, cold vinho verde and a long shared table.", cta: "Book a table", poster: ["Lunch runs", "until dinner."], foot: "Casa Limão · Main Street" },
+    prompt: "Hand-painted ceramic tile mural, azulejo-inspired: cobalt, lemon yellow and terracotta on glossy white tiles with visible grout, patterned border, large lemon branch across the centre tiles, slight glaze variation.",
+  },
+  {
+    id: 20, key: "memphis", en: "Memphis", zh: "80 年代幾何", from: "common",
+    look: "幾何積木、波浪線、斑馬紋亂入",
+    fits: ["兒童矯正", "派對用品", "創意工作室", "飲料"], avoid: ["律師", "養生"],
+    web: { hero: "積木掉下來疊好，可以用滑鼠推", section: "散落的小圖形跨 section", detail: "按鈕有粗框和位移陰影" },
+    pair: "MM 系列 · SB06 · TR05 · NF 系列", dose: "一組大積木加少量小碎片，底色乾淨",
+    pal: { bg: "#FDE7E1", ink: "#1B1B2E", a: "#FF5C5C", b: "#2BB3A9", c: "#FFCB3D" }, accent: "#D63A3A",
+    display: "Dela Gothic One", dw: "wght@400", body: "Karla", bw: "wght@400;700", weight: 400,
+    demo: { brand: "Bracket Club", trade: "Kids orthodontics", title: "Braces, but *make it fun.*", sub: "Orthodontics for ages seven to seventeen. Pick your colours.", cta: "Book a free check", poster: ["Make it", "fun."], foot: "Bracket Club · Kids and teen orthodontics" },
+    prompt: "1980s Memphis design still life: stacked geometric shapes with black-and-white stripes, dots and checkerboard, squiggle line, flat coral, teal and yellow on pale pink, thick black outlines, playful balance.",
+  },
+];
+
+export const styleCode = (id: number) => `ST${String(id).padStart(2, "0")}`;
+export const findStyle = (code: string | number) => STYLES.find((s) => s.id === (typeof code === "number" ? code : Number(code.replace(/\D/g, ""))));
+export const styleFontHref = (list: GraphicStyle[]) => {
+  const f = new Set<string>();
+  list.forEach((s) => { f.add(`family=${s.display.replace(/ /g, "+")}:${s.dw}`); if (s.body !== s.display) f.add(`family=${s.body.replace(/ /g, "+")}:${s.bw}`); });
+  return `https://fonts.googleapis.com/css2?${[...f].join("&")}&display=swap`;
+};

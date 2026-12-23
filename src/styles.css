@@ -1,0 +1,284 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/petrona/wght.css";
+@import "@fontsource-variable/petrona/wght-italic.css";
+@import "@fontsource-variable/mona-sans/wght.css";
+@import "@fontsource/lxgw-wenkai-tc/chinese-traditional-400.css";
+@import "@fontsource/lxgw-wenkai-tc/chinese-traditional-700.css";
+@import "@fontsource/noto-sans-tc/400.css";
+@import "@fontsource/noto-sans-tc/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Mona Sans Variable", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Petrona Variable", "LXGW WenKai TC", ui-serif, Georgia, serif;
+  --font-zh: "LXGW WenKai TC", "Noto Sans TC", serif;
+  --color-cotton: #F4F3EF;
+  --color-cotton2: #E9E7E0;
+  --color-line: #D3CFC4;
+  --color-indigo: #172038;
+  --color-indigo2: #212B47;
+  --color-night: #0F1526;
+  --color-ink: #1C2133;
+  --color-slate: #4A5068;
+  --color-mist: #B9BFD0;
+  --color-bronze: #A77D52;
+  --color-bronze-d: #7A5631;
+  --color-bronze-l: #D7AE80;
+  --color-madder: #A8432F;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none !important; } }
+
+/* Chinese headings: break only at punctuation/spaces and balance line lengths (no lone last character). */
+:lang(zh-Hant) :is(h1, h2, h3), :lang(zh-Hans) :is(h1, h2, h3) { word-break: keep-all; line-break: strict; text-wrap: balance; }
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Each site sets its OWN fonts here (in @theme inline above) and its own base colours
+   inside @layer base, so Tailwind utility classes can still override them. */
+
+/* Hero 工廠 v2 */
+.hf-marquee { animation: hf-marquee 26s linear infinite; }
+@keyframes hf-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hf-marquee { animation: none; } }
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-cotton);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.012em; line-height: 1.06; }
+  [data-lang="zh"] h1, [data-lang="zh"] h2, [data-lang="zh"] h3 { font-family: var(--font-zh); font-weight: 700; letter-spacing: 0.04em; line-height: 1.3; }
+  [data-lang="zh"] body { line-height: 1.85; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--color-bronze-l); outline-offset: 3px; }
+:lang(zh-Hant) :is(h1, h2, h3) { word-break: keep-all; line-break: strict; }
+
+@layer components {
+/* ── HSIN HSIN 欣欣企業: "the loom" (經緯) ─────────────────────────── */
+.wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px) { .wrap { padding-inline: 48px; } }
+.label { font-size: 14px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+[data-lang="zh"] .label { letter-spacing: 0.3em; }
+.zh { font-family: var(--font-zh); }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s, border-color .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.btn:active { transform: scale(.95) !important; }
+.btn-bronze { background: var(--color-bronze-l); color: var(--color-night); }
+.btn-bronze:hover { background: #E6C59F; }
+.btn-indigo { background: var(--color-indigo); color: #fff; }
+.btn-indigo:hover { background: var(--color-night); }
+.btn-line-l { border: 1.5px solid rgba(255,255,255,.5); color: #fff; }
+.btn-line-l:hover { border-color: var(--color-bronze-l); color: var(--color-bronze-l); }
+.btn-line { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
+.btn-line:hover { background: var(--color-ink); color: #fff; }
+.ulink { font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100%/100% 1.5px no-repeat; padding-bottom: 2px; transition: background-size .4s; }
+.ulink:hover { background-size: 0% 1.5px; background-position: 100% 100%; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* The client's mark (four bars) as a bullet */
+.mark-li { position: relative; padding-left: 30px; }
+.mark-li::before { content: ""; position: absolute; left: 0; top: .32em; width: 16px; height: 18px; background: currentColor; -webkit-mask: url(/images/mark.svg) center/contain no-repeat; mask: url(/images/mark.svg) center/contain no-repeat; color: var(--color-bronze); }
+/* Mark pattern, tinted by the element's colour */
+.mark-pattern { background-color: currentColor; -webkit-mask: url(/images/mark.svg) 0 0/64px 72px space; mask: url(/images/mark.svg) 0 0/64px 72px space; }
+
+/* Woven selvedge: a strip of plain weave (warp + five weft colours). Used at section edges. */
+.selvedge { height: 18px; background:
+  repeating-linear-gradient(90deg, rgba(15,21,38,.28) 0 2px, transparent 2px 8px),
+  linear-gradient(180deg, #8A5A2E 0 20%, #D9734E 20% 40%, #C9A27A 40% 60%, #E2D7C5 60% 80%, #4F8DE3 80% 100%); }
+.selvedge.thin { height: 10px; }
+.weave-tex { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px), repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px); }
+}
+
+/* Loader: once per session. The four bars of the mark rise like warp threads, five weft colours
+   shoot across under them, the sheet lifts. */
+.ld-sheet { display: none; }
+html.ld .ld-sheet { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--color-indigo); animation: ld-out .7s cubic-bezier(.7,0,.2,1) 2.1s forwards; }
+.ld-box { position: relative; width: min(170px, 40vw); }
+.ld-box svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ld-box .bar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: ld-bar .7s cubic-bezier(.2,.8,.2,1) forwards; }
+.ld-box .bar:nth-child(2) { animation-delay: .12s; } .ld-box .bar:nth-child(3) { animation-delay: .24s; } .ld-box .bar:nth-child(4) { animation-delay: .36s; }
+.ld-box .word { opacity: 0; animation: lg-in .5s ease-out .9s forwards; }
+.ld-wefts { position: absolute; left: -40%; right: -40%; top: 104%; display: grid; gap: 5px; }
+.ld-wefts i { display: block; height: 3px; transform: scaleX(0); transform-origin: 0 50%; animation: ld-weft .5s cubic-bezier(.6,0,.2,1) forwards; }
+.ld-wefts i:nth-child(even) { transform-origin: 100% 50%; }
+@keyframes ld-bar { to { transform: scaleY(1); } }
+@keyframes ld-weft { to { transform: scaleX(1); } }
+@keyframes ld-out { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* Header logo: parts of the real logo, animated on load and on hover */
+.lg { display: block; height: 100%; width: auto; overflow: visible; }
+.lg .bar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: lg-bar .6s cubic-bezier(.2,.8,.2,1) forwards; }
+.lg .bar:nth-of-type(1) { animation-delay: .2s; } .lg .bar:nth-of-type(2) { animation-delay: .3s; } .lg .bar:nth-of-type(3) { animation-delay: .4s; } .lg .bar:nth-of-type(4) { animation-delay: .5s; }
+.lg .word { clip-path: inset(0 100% 0 0); animation: lg-wipe .6s ease-out .8s forwards; }
+.lg .zhw { opacity: 0; transform: translateX(-12px); animation: lg-in .6s ease-out 1s forwards; }
+html.ld .lg .bar { animation-delay: 2.6s !important; } html.ld .lg .word { animation-delay: 3.1s !important; } html.ld .lg .zhw { animation-delay: 3.3s !important; }
+@keyframes lg-bar { to { transform: scaleY(1); } }
+@keyframes lg-wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes lg-in { to { opacity: 1; transform: none; } }
+a:hover .lg .bar { animation: lg-pluck .7s cubic-bezier(.3,1.6,.5,1) forwards; transform: scaleY(1); }
+a:hover .lg .bar:nth-of-type(2) { animation-delay: .06s; } a:hover .lg .bar:nth-of-type(3) { animation-delay: .12s; } a:hover .lg .bar:nth-of-type(4) { animation-delay: .18s; }
+@keyframes lg-pluck { 0% { transform: scaleY(1); } 30% { transform: scaleY(.9); } 100% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .lg .bar, .lg .word, .lg .zhw { animation: none !important; transform: none !important; clip-path: none !important; opacity: 1 !important; }
+}
