@@ -2,12 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { PREVIEW_MODE } from "@/lib/site";
 import { PREVIEW_OWNER } from "@/lib/preview";
-import { COMPANIES, FACTS, MENU } from "@/lib/facts";
+import { BRANDS3, FACTS, FAMILY, MENU } from "@/lib/facts";
 import { LangProvider, useLang } from "@/lib/i18n";
-import { FakeLink } from "@/components/fake-link";
 import { Logo, Mark } from "@/components/logo";
-import { Fringe } from "@/components/fringe";
-import { MARK, WORD } from "@/lib/logo-paths";
+import { MARK } from "@/lib/logo-paths";
 
 function LangSwitch() {
   const { lang, setLang } = useLang();
@@ -41,16 +39,16 @@ export function SiteHeader() {
         <Link to="/" className="flex h-[42px] shrink-0 items-center no-underline md:h-[60px]" aria-label={t({ en: "HSIN HSIN 欣欣企業, home", zh: "欣欣企業 首頁" })}>
           <Logo className="h-full" />
         </Link>
-        <nav className="hidden items-center gap-7 xl:flex" aria-label="Main">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
           {MENU.map((m) => (
-            <FakeLink key={m.href} href={m.href} className="text-[16px] text-white/90 no-underline transition-colors hover:text-bronze-l">{t(m.label)}</FakeLink>
+            <a key={m.href} href={m.href} className="text-[17px] text-white/90 no-underline transition-colors hover:text-bronze-l">{t(m.label)}</a>
           ))}
         </nav>
         <div className="flex items-center gap-2 md:gap-4">
           <LangSwitch />
           <a href="#contact" className="btn btn-bronze !min-h-[44px] !px-5 !text-[15px] max-md:hidden">{t({ en: "Get in touch", zh: "聯繫我們" })}</a>
           <button
-            className="grid h-11 w-11 place-items-center xl:hidden"
+            className="grid h-11 w-11 place-items-center lg:hidden"
             aria-label={open ? t({ en: "Close menu", zh: "關閉選單" }) : t({ en: "Open menu", zh: "開啟選單" })}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -63,11 +61,9 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <nav className="wrap border-t border-white/10 pb-7 pt-2 xl:hidden" aria-label="Mobile">
-          {MENU.map((m, i) => (
-            <FakeLink key={m.href} href={m.href} className="flex items-center justify-between border-b border-white/10 py-4 text-[20px] text-white no-underline">
-              {t(m.label)}<span className="h-[3px] w-8 rounded-full" style={{ background: COMPANIES[i % COMPANIES.length].thread }} aria-hidden="true" />
-            </FakeLink>
+        <nav className="wrap border-t border-white/10 pb-7 pt-2 lg:hidden" aria-label="Mobile">
+          {MENU.map((m) => (
+            <a key={m.href} href={m.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-4 font-display text-[26px] leading-tight text-white no-underline">{t(m.label)}</a>
           ))}
           <a href="#contact" onClick={() => setOpen(false)} className="btn btn-bronze mt-5 w-full">{t({ en: "Get in touch", zh: "聯繫我們" })}</a>
         </nav>
@@ -76,55 +72,32 @@ export function SiteHeader() {
   );
 }
 
-// Footer: the finished cloth. A woven selvedge on top, the motto set large, and the loose warp
-// ends hanging at the bottom as a fringe the cursor can brush.
+// Footer: the motto set large beside the client's own mark.
 export function SiteFooter() {
   const { t } = useLang();
   const year = new Date().getFullYear();
+  const link = "no-underline hover:text-bronze-l";
   return (
     <footer className="relative overflow-hidden bg-night text-white">
-      <div className="selvedge !h-[26px]" aria-hidden="true" />
-      <div className="wrap relative grid gap-10 pb-8 pt-12 md:grid-cols-[1.3fr_1fr] md:gap-14 md:pb-12 md:pt-20">
+      <Mark className="pointer-events-none absolute -bottom-[16%] -right-[4%] h-[96%] text-bronze opacity-[0.16] max-md:-right-[30%] max-md:h-[56%]" />
+      <div className="wrap relative grid gap-12 pb-12 pt-16 md:grid-cols-[1.3fr_1fr] md:gap-14 md:pb-20 md:pt-28">
         <div>
-          <p className="zh text-[40px] leading-[1.15] tracking-[0.06em] text-white md:text-[72px]">專業・創新・非凡</p>
-          <p className="mt-2 text-[17px] text-mist">{t({ en: "Professional · Innovative · Extraordinary — Rooted in Value.", zh: "為價值而生。永續經營，世代傳承。" })}</p>
-          <a href={`mailto:${FACTS.email}`} className="mt-7 inline-block font-display text-[30px] text-bronze-l no-underline hover:text-white md:text-[40px]">{FACTS.email}</a>
+          <p className="zh text-[40px] leading-[1.15] tracking-[0.04em] text-white md:text-[76px]">專業・創新・非凡</p>
+          <p className="mt-3 text-[18px] text-mist">{t({ en: "Professional · Innovative · Extraordinary — Rooted in Value.", zh: "為價值而生。永續經營，世代傳承。" })}</p>
+          <a href={`mailto:${FACTS.email}`} className="mt-8 inline-block font-display text-[30px] text-bronze-l no-underline hover:text-white md:text-[40px]">{FACTS.email}</a>
           <p className="mt-1 text-[17px] text-mist">{t(FACTS.city)}</p>
         </div>
-        <div className="grid gap-8 sm:grid-cols-2">
-          <div className="max-sm:hidden">
-            <p className="label mb-4 !text-[13px] text-mist">{t({ en: "Companies", zh: "旗下企業" })}</p>
-            <ul className="grid gap-2 text-[16px]">
-              {COMPANIES.map((c) => (
-                <li key={c.id} className="flex items-center gap-3">
-                  <span className="h-[3px] w-5 shrink-0 rounded-full" style={{ background: c.thread }} aria-hidden="true" />
-                  {c.external ? <a href={c.href} target="_blank" rel="noopener noreferrer" className="no-underline hover:text-bronze-l">{t(c.name)}</a> : <FakeLink href={c.href} className="no-underline hover:text-bronze-l">{t(c.name)}</FakeLink>}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="label mb-4 !text-[13px] text-mist">{t({ en: "Pages", zh: "頁面" })}</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[16px] sm:grid sm:gap-2">
-              {MENU.map((m) => (
-                <li key={m.href}><FakeLink href={m.href} className="no-underline hover:text-bronze-l">{t(m.label)}</FakeLink></li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <ul className="grid content-start gap-3 text-[18px]">
+          {BRANDS3.map((b) => <li key={b.id}><a href={`#${b.id}`} className={`${link} font-semibold`}>{t(b.name)}</a></li>)}
+          {FAMILY.map((c) => <li key={c.id}><a href={c.href} target="_blank" rel="noopener noreferrer" className={`${link} text-mist`}>{t(c.name)}</a></li>)}
+        </ul>
       </div>
       <div className="relative border-t border-white/10">
-        <div className="wrap flex flex-col gap-1.5 py-5 text-[15px] text-mist md:flex-row md:flex-wrap md:justify-between">
+        <div className="wrap flex flex-col gap-1.5 py-6 text-[15px] text-mist md:flex-row md:flex-wrap md:justify-between">
           <span>© {year} {t(FACTS.group)}. {t({ en: "All rights reserved.", zh: "版權所有。" })}</span>
           <span>{t({ en: "Web design by", zh: "網站設計：" })} <a href={PREVIEW_OWNER.url} className="ulink text-white">{PREVIEW_OWNER.name}</a></span>
-          <span className="w-full">{t({ en: "Design concept for portfolio purposes only. Not the official website of Hsin Hsin.", zh: "此為作品集設計概念，並非欣欣企業的官方網站。" })}</span>
-          {PREVIEW_MODE && <span className="w-full">{t({ en: `Design preview. All images and design © ${PREVIEW_OWNER.name} until purchase.`, zh: `設計預覽。所有圖片與設計在購買前版權屬 ${PREVIEW_OWNER.name}。` })}</span>}
+          {PREVIEW_MODE && <span className="w-full">{t({ en: "Design preview of the new hsinhsin.ca.", zh: "hsinhsin.ca 新版設計預覽。" })}</span>}
         </div>
-      </div>
-      <div className="relative h-[70px] md:h-[96px]">
-        <div className="absolute inset-x-0 top-0 h-[6px] bg-indigo2" aria-hidden="true" />
-        <Fringe className="absolute inset-x-0 top-[6px] h-[calc(100%-6px)] w-full" />
-        <Mark className="pointer-events-none absolute bottom-3 right-5 h-9 text-bronze opacity-60 md:right-12" />
       </div>
     </footer>
   );
@@ -134,13 +107,9 @@ export function Loader() {
   return (
     <div className="ld-sheet" aria-hidden="true">
       <div className="ld-box">
-        <svg viewBox="311 180 458 519">
-          <g fill="#A77D52">{MARK.map((d, i) => <path key={i} className="bar" d={d} />)}</g>
-          <g className="word" fill="#A77D52">{WORD.map((d, i) => <path key={i} d={d} />)}</g>
+        <svg viewBox="311 180 458 400">
+          <g fill="#D7AE80">{MARK.map((d, i) => <path key={i} className="bar" d={d} />)}</g>
         </svg>
-        <div className="ld-wefts">
-          {COMPANIES.map((c, i) => <i key={c.id} style={{ background: c.thread, animationDelay: `${1.05 + i * 0.12}s` }} />)}
-        </div>
       </div>
     </div>
   );

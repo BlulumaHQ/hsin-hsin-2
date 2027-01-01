@@ -35,11 +35,10 @@
 6. After launch, append the full recipe (hero code + every part code, fonts, palette, section order) to `design_recent`.
 7. New parts and styles are added to `src/components/parts/` / `src/components/styles/` in BOTH this template and BlulumaHQ/hero-lab (so they show in the gallery), never as one-offs inside a client repo.
 
-## This site (HSIN HSIN 欣欣企業, "the loom")
-- Concept preview for a real Vancouver family enterprise. The live site is a different repo (hsinhsin, hsinhsin.ca): never touch it from here. The old Lovable preview of this repo is on the `legacy` branch (reference only, never deploy it).
-- English first, 中文 on the same URL through the header switch (src/lib/i18n.tsx). Footer keeps the portfolio-concept disclaimer.
-- Every fact lives in src/lib/facts.ts and comes from the legacy branch (or the companies' own logos: ESTD 1995, EST. 2009). No phone number exists in the source, so none is shown. No reviews, no numbers beyond the source.
-- Never redraw the logo: src/lib/logo-paths.ts is the client's SVG split into mark bars / HSIN HSIN / 欣欣企業; the header uses the client's own horizontal lockup. Company logos are cropped from the client's PNGs (images-src/logo-co-*).
-- Photos: the 1990s booth, the founders and Emily Lin are the client's own. Workshop, ink studio, exhibition hall and tea photos are from the old preview (illustrative), never captioned as real events.
-- Idea: the group is a loom (經緯). The logo's four bars are warp threads; each company is a weft colour taken from its own logo, woven into one cloth (src/components/loom.tsx). Cursor plucks the warp, click sends a wave. Companies are bands of cloth, the timeline is a weft thread, footer = selvedge + fringe (src/components/fringe.tsx), 404 = a snapped thread.
-- Must stay different from hhnexuscapital / remix-of-h-h-nexus-capital (same family: the balance, the gilt frame).
+## This site (HSIN HSIN 欣欣企業)
+- Redesign preview for the family's own site. The live site is a different repo (hsinhsin, hsinhsin.ca): never touch it from here.
+- The page leads with three brands, in this order: Shinya 欣曜, Events & PR 活動策劃, Cloud Nine 九霄學院. Everything else sits below and smaller.
+- Copy and facts come from the live site's repo (src/lib/facts.ts) and change as little as possible. No phone number, reviews or numbers beyond the source.
+- Sony rejected the loom / weaving idea (Jan 1 2027): it has nothing to do with the family. No threads, weaves, looms or weaving words.
+- Keep the navy, bronze and cotton palette (he likes it). Never redraw the logo (src/lib/logo-paths.ts).
+- No scroll-driven animation: nothing pinned, scrubbed or parallaxed.

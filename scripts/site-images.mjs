@@ -1,5 +1,5 @@
 // Builds public/images from images-src/ before every build.
-//   PREVIEW_MODE = true  → photos max 1200px wide, WebP q55 (fine on screen, useless for a real site)
+//   PREVIEW_MODE = true  → photos max 1920px wide, WebP q55 (fine on screen, useless for a real site)
 //   PREVIEW_MODE = false → photos max 2560px wide, WebP q82 (go-live quality)
 // Logos/icons (logo*, icon*, .svg, .ico) are copied as-is. Full-res originals stay in
 // images-src/ (private repo, never served). Files already in public/images that have no
@@ -14,7 +14,7 @@ const OUT = join(root, "public", "images");
 
 const siteTs = readFileSync(join(root, "src/lib/site.ts"), "utf8");
 const preview = /export const PREVIEW_MODE\s*=\s*true/.test(siteTs);
-const opts = preview ? { width: 1200, quality: 55 } : { width: 2560, quality: 82 };
+const opts = preview ? { width: 1920, quality: 55 } : { width: 2560, quality: 82 };
 
 if (!existsSync(SRC)) {
   console.log("[site-images] no images-src/ — skipped");

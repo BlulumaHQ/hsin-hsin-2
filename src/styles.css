@@ -196,7 +196,6 @@ p { text-wrap: pretty; }
 
 @layer base {
   * { border-color: var(--color-line); }
-  html { scroll-behavior: smooth; }
   body {
     background-color: var(--color-cotton);
     color: var(--color-ink);
@@ -216,11 +215,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 :lang(zh-Hant) :is(h1, h2, h3) { word-break: keep-all; line-break: strict; }
 
 @layer components {
-/* ── HSIN HSIN 欣欣企業: "the loom" (經緯) ─────────────────────────── */
+/* ── HSIN HSIN 欣欣企業: three brands first ─────────────────────────── */
 .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
 @media (min-width: 768px) { .wrap { padding-inline: 48px; } }
-.label { font-size: 14px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-[data-lang="zh"] .label { letter-spacing: 0.3em; }
+.label { font-size: 17px; font-weight: 600; }
 .zh { font-family: var(--font-zh); }
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s, border-color .25s, transform .35s cubic-bezier(.34,1.56,.64,1); }
 .btn:active { transform: scale(.95) !important; }
@@ -242,28 +240,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* Mark pattern, tinted by the element's colour */
 .mark-pattern { background-color: currentColor; -webkit-mask: url(/images/mark.svg) 0 0/64px 72px space; mask: url(/images/mark.svg) 0 0/64px 72px space; }
 
-/* Woven selvedge: a strip of plain weave (warp + five weft colours). Used at section edges. */
-.selvedge { height: 18px; background:
-  repeating-linear-gradient(90deg, rgba(15,21,38,.28) 0 2px, transparent 2px 8px),
-  linear-gradient(180deg, #8A5A2E 0 20%, #D9734E 20% 40%, #C9A27A 40% 60%, #E2D7C5 60% 80%, #4F8DE3 80% 100%); }
-.selvedge.thin { height: 10px; }
-.weave-tex { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px), repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px); }
 }
 
-/* Loader: once per session. The four bars of the mark rise like warp threads, five weft colours
-   shoot across under them, the sheet lifts. */
+/* Loader: once per session, the four bars of the client's mark, just over a second. */
 .ld-sheet { display: none; }
-html.ld .ld-sheet { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--color-indigo); animation: ld-out .7s cubic-bezier(.7,0,.2,1) 2.1s forwards; }
-.ld-box { position: relative; width: min(170px, 40vw); }
+html.ld .ld-sheet { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--color-indigo); animation: ld-out .5s cubic-bezier(.7,0,.2,1) .85s forwards; }
+.ld-box { width: min(120px, 30vw); }
 .ld-box svg { display: block; width: 100%; height: auto; overflow: visible; }
-.ld-box .bar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: ld-bar .7s cubic-bezier(.2,.8,.2,1) forwards; }
-.ld-box .bar:nth-child(2) { animation-delay: .12s; } .ld-box .bar:nth-child(3) { animation-delay: .24s; } .ld-box .bar:nth-child(4) { animation-delay: .36s; }
-.ld-box .word { opacity: 0; animation: lg-in .5s ease-out .9s forwards; }
-.ld-wefts { position: absolute; left: -40%; right: -40%; top: 104%; display: grid; gap: 5px; }
-.ld-wefts i { display: block; height: 3px; transform: scaleX(0); transform-origin: 0 50%; animation: ld-weft .5s cubic-bezier(.6,0,.2,1) forwards; }
-.ld-wefts i:nth-child(even) { transform-origin: 100% 50%; }
+.ld-box .bar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: ld-bar .5s cubic-bezier(.2,.8,.2,1) forwards; }
+.ld-box .bar:nth-child(2) { animation-delay: .08s; } .ld-box .bar:nth-child(3) { animation-delay: .16s; } .ld-box .bar:nth-child(4) { animation-delay: .24s; }
 @keyframes ld-bar { to { transform: scaleY(1); } }
-@keyframes ld-weft { to { transform: scaleX(1); } }
 @keyframes ld-out { to { transform: translateY(-100%); visibility: hidden; } }
 
 /* Header logo: parts of the real logo, animated on load and on hover */
@@ -272,7 +258,6 @@ html.ld .ld-sheet { display: grid; position: fixed; inset: 0; z-index: 100; plac
 .lg .bar:nth-of-type(1) { animation-delay: .2s; } .lg .bar:nth-of-type(2) { animation-delay: .3s; } .lg .bar:nth-of-type(3) { animation-delay: .4s; } .lg .bar:nth-of-type(4) { animation-delay: .5s; }
 .lg .word { clip-path: inset(0 100% 0 0); animation: lg-wipe .6s ease-out .8s forwards; }
 .lg .zhw { opacity: 0; transform: translateX(-12px); animation: lg-in .6s ease-out 1s forwards; }
-html.ld .lg .bar { animation-delay: 2.6s !important; } html.ld .lg .word { animation-delay: 3.1s !important; } html.ld .lg .zhw { animation-delay: 3.3s !important; }
 @keyframes lg-bar { to { transform: scaleY(1); } }
 @keyframes lg-wipe { to { clip-path: inset(0 0 0 0); } }
 @keyframes lg-in { to { opacity: 1; transform: none; } }
@@ -282,3 +267,16 @@ a:hover .lg .bar:nth-of-type(2) { animation-delay: .06s; } a:hover .lg .bar:nth-
 @media (prefers-reduced-motion: reduce) {
   .lg .bar, .lg .word, .lg .zhw { animation: none !important; transform: none !important; clip-path: none !important; opacity: 1 !important; }
 }
+
+/* Hero: three brands side by side. The one under the cursor opens; the page itself never moves. */
+.trio { display: grid; grid-template-columns: var(--cols, 2fr 1fr 1fr); transition: grid-template-columns .7s cubic-bezier(.3,.8,.2,1); }
+.trio-p { position: relative; display: flex; align-items: flex-end; overflow: hidden; min-width: 0; color: #fff; text-decoration: none; }
+.trio-p + .trio-p { border-left: 1px solid var(--color-bronze-l); }
+.trio-p > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.trio-p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,21,38,.94) 2%, rgba(15,21,38,.5) 34%, rgba(15,21,38,0) 62%); }
+.trio-t { position: relative; z-index: 1; padding: 0 20px 26px; width: 100%; }
+.trio-t b { display: block; font: 500 clamp(26px, 2.35vw, 42px)/1.05 var(--font-display); letter-spacing: -.015em; white-space: nowrap; }
+[data-lang="zh"] .trio-t b { font-family: var(--font-zh); font-weight: 700; letter-spacing: .03em; font-size: clamp(25px, 2.2vw, 38px); }
+.trio-t span { display: block; margin-top: 7px; font-size: 17px; color: #E9DCCB; line-height: 1.35; }
+@media (max-width: 1023px) { .trio { grid-template-columns: 1fr 1fr 1fr; } .trio-t { padding: 0 14px 18px; } .trio-t b { font-size: 26px; white-space: normal; } .trio-t span { white-space: normal; } }
+@media (max-width: 639px) { .trio { grid-template-columns: 1fr; } .trio-p { height: 132px; } .trio-p + .trio-p { border-left: 0; border-top: 1px solid var(--color-bronze-l); } .trio-p::after { background: linear-gradient(90deg, rgba(15,21,38,.92) 12%, rgba(15,21,38,.1) 88%); } .trio-t { padding: 0 20px; align-self: center; } }

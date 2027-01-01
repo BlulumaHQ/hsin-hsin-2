@@ -1,8 +1,7 @@
 import { H_VIEWBOX, H_ZH_TRANSFORM, LOGO_BRONZE, MARK, WORD, ZH } from "@/lib/logo-paths";
 
 // The client's own horizontal lockup (mark + HSIN HSIN, then 欣欣企業), built from the paths of
-// their logo file. Never redrawn. The four bars rise like warp threads, HSIN HSIN wipes in,
-// 欣欣企業 slides in; on hover the bars are plucked.
+// their logo file. Never redrawn. The four bars rise, HSIN HSIN wipes in, 欣欣企業 slides in.
 export function Logo({ className = "", zhColor = "#fff", label = "HSIN HSIN 欣欣企業" }: { className?: string; zhColor?: string; label?: string }) {
   return (
     <svg className={`lg ${className}`} viewBox={H_VIEWBOX} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
