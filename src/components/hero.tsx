@@ -10,7 +10,7 @@ export function Hero() {
   const { t } = useLang();
   const [on, setOn] = useState(0);
   return (
-    <section className="bg-indigo text-white lg:grid lg:h-[max(560px,min(780px,calc(100svh-128px)))] lg:grid-cols-[minmax(0,41fr)_minmax(0,59fr)] min-[1640px]:grid-cols-[minmax(0,45fr)_minmax(0,55fr)]">
+    <section className="bg-indigo text-white lg:grid lg:h-[max(560px,min(780px,calc(100svh-128px)))] lg:grid-cols-[minmax(0,41fr)_minmax(0,59fr)] min-[102rem]:grid-cols-[minmax(0,45fr)_minmax(0,55fr)]">
       <div className="flex flex-col justify-center px-5 pb-10 pt-12 md:px-12 lg:py-10 lg:pl-[max(48px,calc((100vw-1280px)/2+48px))] lg:pr-6">
         <h1 className="text-[52px] leading-[.98] md:text-[76px] lg:text-[clamp(52px,min(5.5vw,11svh),82px)] [[data-lang=zh]_&]:leading-[1.25] [[data-lang=zh]_&]:text-[38px] md:[[data-lang=zh]_&]:text-[56px] lg:[[data-lang=zh]_&]:text-[clamp(42px,min(4vw,8svh),64px)]">
           <span className="block">{t({ en: "One family.", zh: "一個家族，" })}</span>
